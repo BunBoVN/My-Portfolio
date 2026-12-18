@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm Văn Hiếu · Portfolio</title>
+  <meta name="description" content="Portfolio của Phạm Văn Hiếu — Sinh viên năm 4 CNTT Đại học Công nghệ Đồng Nai (DNTU). Frontend / Full-stack Web, Ứng dụng Desktop AI & Kiểm thử phần mềm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12151a;
+      --surface-hover: #161a21;
+      --surface-subtle: #0f1216;
+      --border: #1f242d;
+      --border-strong: #2e3644;
+      --text: #eef1f6;
+      --text-secondary: #98a2b3;
+      --text-muted: #667085;
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.1);
+      --accent-border: rgba(52, 211, 153, 0.28);
+      --sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Top utility strip */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+      flex-shrink: 0;
+    }
+
+    .topbar-status {
+      color: var(--text-secondary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-link {
+      color: var(--text-secondary);
+      transition: color 0.16s ease;
+    }
+
+    .topbar-link:hover {
+      color: var(--text);
+    }
+
+    /* Main asymmetric grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Dossier Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .identity-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+
+    /* Blueprint-style monogram mark */
+    .monogram {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .monogram::before,
+    .monogram::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-color: var(--accent);
+      border-style: solid;
+    }
+
+    .monogram::before {
+      top: 5px;
+      left: 5px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .monogram::after {
+      right: 5px;
+      bottom: 5px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .name-block h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .name-block .handle {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      font-size: 13.7px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .meta-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Resume Selector Card */
+    .panel-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .resume-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .resume-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .resume-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .resume-btn.primary {
+      background: #eceff4;
+      border-color: #eceff4;
+      color: #0b0d10;
+    }
+
+    .resume-btn.primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .resume-btn-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .resume-btn-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .resume-btn-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .resume-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Contact Links Row */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12.8px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .social-btn.full {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .social-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .copy-badge {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Skills Panel */
+    .skill-group {
+      margin-bottom: 12px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11.2px;
+      color: #c5cdd9;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    /* Right Workspace */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Project Cards */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .card-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .card-index .num {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .status-pill.live {
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .project-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 13.8px;
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    /* Engineering Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .metric-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .metric-val.highlight {
+      color: var(--accent);
+    }
+
+    .metric-key {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .action-link:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .action-link.primary-link {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .action-link.primary-link:hover {
+      background: rgba(52, 211, 153, 0.18);
+    }
+
+    .action-link svg {
+      width: 13.5px;
+      height: 13.5px;
+    }
+
+    /* Working Principles Section */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 17px;
+    }
+
+    .principle-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .principle-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .principle-card p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: static;
+      }
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        padding: 20px 14px 48px;
+      }
+      .panel {
+        padding: 18px;
+      }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card {
+        padding: 18px;
+      }
+      .social-btn.full {
+        font-size: 11.2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top technical status bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="topbar-status">Sẵn sàng thực tập CNTT · 2027</span>
+      </div>
+      <nav class="topbar-right" aria-label="Điều hướng nhanh">
+        <a class="topbar-link" href="#projects">Dự án</a>
+        <a class="topbar-link" href="#principles">Cách làm việc</a>
+        <a class="topbar-link" href="https://github.com/BunBoVN" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT SIDEBAR: CANDIDATE DOSSIER -->
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="identity-head">
+            <div class="monogram" aria-hidden="true">PVH</div>
+            <div class="name-block">
+              <h1>Phạm Văn Hiếu</h1>
+              <div class="handle">@BunBoVN · DNTU (2023–2027)</div>
+            </div>
+          </div>
+
+          <p class="bio">
+            Sinh viên năm 4 ngành <strong>Công nghệ thông tin</strong> tại Đại học Công nghệ Đồng Nai.
+            Tập trung xây dựng giao diện web, ứng dụng thực tế và kiểm soát chất lượng sản phẩm bằng quy trình
+            <strong>kiểm thử tự động</strong> kết hợp tối ưu chi phí &amp; nguồn lực.
+          </p>
+
+          <div class="meta-list">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              <span>Đồng Nai / TP. Hồ Chí Minh, Việt Nam</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              <span>Khoa CNTT · ĐH Công nghệ Đồng Nai</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dual Resume Panel -->
+        <section class="panel" aria-label="Hồ sơ Resume và Liên hệ">
+          <div class="panel-label">
+            <span>Resume · ATS 1 trang</span>
+            <span>2 bản</span>
+          </div>
+
+          <div class="resume-stack">
+            <a class="resume-btn primary" href="resume-dev.pdf" target="_blank" rel="noopener">
+              <div class="resume-btn-text">
+                <span class="resume-btn-title">Resume · Frontend / Full-stack</span>
+                <span class="resume-btn-sub">React · .NET 8 · Python · QA</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </a>
+
+            <a class="resume-btn" href="resume-ba.pdf" target="_blank" rel="noopener">
+              <div class="resume-btn-text">
+                <span class="resume-btn-title">Resume · Technical BA / QA</span>
+                <span class="resume-btn-sub">Đặc tả · Kiểm thử · Triển khai</span>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </a>
+          </div>
+
+          <div class="social-grid">
+            <a class="social-btn" href="https://github.com/BunBoVN" target="_blank" rel="noopener" aria-label="GitHub BunBoVN">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <span>GitHub</span>
+            </a>
+
+            <a class="social-btn" href="https://www.linkedin.com/in/v%C4%83n-hi%E1%BA%BFu-ph%E1%BA%A1m-37b396452/" target="_blank" rel="noopener" aria-label="LinkedIn Văn Hiếu Phạm">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <button class="social-btn full" type="button" id="copyEmailBtn" data-email="hieucpham54@gmail.com" title="Bấm để sao chép email">
+              <span style="display:inline-flex;align-items:center;gap:7px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                <span>hieucpham54@gmail.com</span>
+              </span>
+              <span class="copy-badge" id="copyStatus">Sao chép</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tech Stack Matrix -->
+        <section class="panel" aria-label="Công nghệ sử dụng">
+          <div class="panel-label">
+            <span>Ngăn xếp công nghệ</span>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Frontend &amp; Ứng dụng</div>
+            <div class="tag-row">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">React Native</span>
+              <span class="tag">PyQt6</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Backend &amp; Cơ sở dữ liệu</div>
+            <div class="tag-row">
+              <span class="tag">ASP.NET Core 8</span>
+              <span class="tag">C# / EF Core</span>
+              <span class="tag">Python FastAPI</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">SQLite</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Kiểm thử &amp; Phần cứng</div>
+            <div class="tag-row">
+              <span class="tag">Playwright</span>
+              <span class="tag">Vitest</span>
+              <span class="tag">pytest</span>
+              <span class="tag">Postman</span>
+              <span class="tag">OpenCV / ONNX</span>
+              <span class="tag">ESP32 / Blynk</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT MAIN WORKSPACE -->
+      <main class="main">
+        <section id="projects" aria-label="Danh sách dự án tiêu biểu">
+          <div class="section-head">
+            <div class="section-title">
+              <h2>Dự án tiêu biểu</h2>
+              <span class="section-count" id="visibleCount">04 dự án</span>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo mảng">
+              <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+              <button class="filter-btn" type="button" data-filter="web">Web Full-stack</button>
+              <button class="filter-btn" type="button" data-filter="ai">AI &amp; Desktop</button>
+              <button class="filter-btn" type="button" data-filter="qa">Kiểm thử &amp; BA</button>
+            </div>
+          </div>
+
+          <div class="projects-list" style="margin-top: 16px;">
+            <!-- PROJECT 01: AutoTranslator -->
+            <article class="project-card" data-tags="ai qa">
+              <div class="card-top">
+                <span class="card-index"><span class="num">01</span> / Desktop AI &amp; Automated QA · 2026</span>
+                <span class="status-pill live">v2.0.0 Showcase</span>
+              </div>
+              <h3 class="project-title">AutoTranslator — Dịch Truyện, Phụ Đề &amp; Lồng Tiếng Thời Gian Thực</h3>
+              <p class="project-desc">
+                Ứng dụng Windows Desktop kiến trúc 39 module Python hợp nhất OCR phụ đề màn hình, nhận dạng giọng nói cuốn chiếu
+                (SenseVoice/ONNX) và cảm biến khuôn mặt/môi. Công khai bản showcase kiến trúc &amp; tài liệu song ngữ; sẵn sàng demo trực tiếp bản đầy đủ khi phỏng vấn.
+              </p>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-val highlight">0.77s</div>
+                  <div class="metric-key">Độ trễ lồng tiếng nhanh nhất (-1.4s đến -1.95s)</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">32/32 PASS</div>
+                  <div class="metric-key">Test UI 4 ngôn ngữ (VI/EN/ZH/JA · 200 khóa)</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">7/7 Bugs</div>
+                  <div class="metric-key">Bắt &amp; vá lỗi thực tế (0% phát nhầm biển hiệu)</div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">PyQt6</span>
+                  <span class="tag">OpenCV</span>
+                  <span class="tag">RapidOCR</span>
+                  <span class="tag">Sherpa-ONNX</span>
+                  <span class="tag">Gemini API</span>
+                </div>
+                <div class="card-actions">
+                  <a class="action-link primary-link" href="https://github.com/BunBoVN/AutoTranslator" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    <span>Xem Showcase</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 02: VietGuide -->
+            <article class="project-card" data-tags="web qa">
+              <div class="card-top">
+                <span class="card-index"><span class="num">02</span> / Web + Mobile Monorepo · 2026</span>
+                <span class="status-pill live">Live trên Vercel</span>
+              </div>
+              <h3 class="project-title">VietGuide — Cẩm nang Du lịch Việt Nam Đa nền tảng</h3>
+              <p class="project-desc">
+                Hệ thống cẩm nang du lịch 15 tỉnh thành (Web Client, Admin Portal 5 tab có biểu đồ và Mobile App).
+                Đảm nhiệm phát triển giao diện React 19, React Native Expo, bộ lọc động đa tiêu chí, tích hợp Google OAuth 2.0 và kiểm thử API.
+              </p>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-val highlight">28 Commits</div>
+                  <div class="metric-key">Thành viên đóng góp chính · 3 PR đã merge</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">33 Scenarios</div>
+                  <div class="metric-key">Bộ kiểm thử API tự động trên Postman</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">3 Nền tảng</div>
+                  <div class="metric-key">Web Client · Admin Portal · Mobile Expo</div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="tag-row">
+                  <span class="tag">React 19</span>
+                  <span class="tag">Tailwind CSS</span>
+                  <span class="tag">React Native</span>
+                  <span class="tag">ASP.NET Core 8</span>
+                  <span class="tag">Google OAuth 2.0</span>
+                </div>
+                <div class="card-actions">
+                  <a class="action-link primary-link" href="https://vietnam-travel-rose.vercel.app/" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>Live Demo</span>
+                  </a>
+                  <a class="action-link" href="https://github.com/hello23241/VietnamTravel" target="_blank" rel="noopener">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 03: Take Ownership (AWS Hackathon) -->
+            <article class="project-card" data-tags="web ai qa">
+              <div class="card-top">
+                <span class="card-index"><span class="num">03</span> / AWS Build Challenge · 2026</span>
+                <span class="status-pill">Hackathon 90 phút</span>
+              </div>
+              <h3 class="project-title">Take Ownership — Web TMĐT Thiết bị Công nghệ Đã qua sử dụng</h3>
+              <p class="project-desc">
+                Sản phẩm hoàn thiện trong thử thách 90 phút tại <em>AWS Watch &amp; Build Party HCMC</em> theo quy trình Spec-driven (Kiro).
+                Bao gồm gian hàng phân hạng tình trạng máy (Grade A/B/C), thanh % pin, quy tắc vận chuyển/tồn kho và trang quản trị đơn hàng.
+              </p>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-val highlight">90 Phút</div>
+                  <div class="metric-key">Từ đặc tả đến sản phẩm Full-stack chạy thật</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">3 Tầng Test</div>
+                  <div class="metric-key">Vitest (FE) · pytest (BE) · Playwright (E2E)</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">TS + FastAPI</div>
+                  <div class="metric-key">React 18 TypeScript &amp; Python SQLAlchemy</div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="tag-row">
+                  <span class="tag">React 18</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">FastAPI</span>
+                  <span class="tag">Playwright</span>
+                  <span class="tag">Vitest</span>
+                  <span class="tag">pytest</span>
+                </div>
+                <div class="card-actions">
+                  <a class="action-link" href="https://github.com/BunBoVN/AWS-Hackathon" target="_blank" rel="noopener">
+                    <span>Xem trên GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 04: CRPMovie -->
+            <article class="project-card" data-tags="web">
+              <div class="card-top">
+                <span class="card-index"><span class="num">04</span> / Full-stack ASP.NET Core · 2026</span>
+                <span class="status-pill">SQL Server + Identity</span>
+              </div>
+              <h3 class="project-title">CRPMovie — Nền tảng Xem phim Trực tuyến &amp; Quản trị Nội dung</h3>
+              <p class="project-desc">
+                Website xem phim theo phong cách Cyberpunk Glassmorphism với bộ lọc đa thể loại, lưu tiến độ phát video (WatchLog),
+                bình luận đa cấp tương tác AJAX, xác thực ASP.NET Core Identity kèm gửi mail SMTP khôi phục mật khẩu và phân quyền User/Admin.
+              </p>
+
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <div class="metric-val">.NET 8</div>
+                  <div class="metric-key">Razor Pages · EF Core Code-First Migrations</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">WatchLog</div>
+                  <div class="metric-key">Lưu tiến độ xem &amp; nhắc tiếp tục phát</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-val">RBAC + SMTP</div>
+                  <div class="metric-key">Phân quyền Admin/User &amp; khôi phục mật khẩu</div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="tag-row">
+                  <span class="tag">C#</span>
+                  <span class="tag">ASP.NET Core 8</span>
+                  <span class="tag">SQL Server</span>
+                  <span class="tag">Bootstrap 5</span>
+                  <span class="tag">JavaScript / AJAX</span>
+                </div>
+                <div class="card-actions">
+                  <a class="action-link" href="https://github.com/BunBoVN/CRPMovie" target="_blank" rel="noopener">
+                    <span>Xem trên GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- WORKING PRINCIPLES -->
+        <section id="principles" aria-label="Nguyên tắc làm việc">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <div class="section-title">
+              <h2>Cách mình làm việc</h2>
+              <span class="section-count">3 nguyên tắc cốt lõi</span>
+            </div>
+          </div>
+
+          <div class="principles-grid">
+            <div class="principle-card">
+              <div class="principle-code">01 // THỰC DỤNG</div>
+              <h3>Tối ưu thời gian &amp; chi phí</h3>
+              <p>Luôn ưu tiên hướng đi đơn giản, dễ bảo trì và kiểm soát chặt giới hạn tài nguyên — biết dừng sớm để đổi hướng khi phương án không hiệu quả.</p>
+            </div>
+            <div class="principle-card">
+              <div class="principle-code">02 // KIỂM CHỨNG</div>
+              <h3>Quy trình AI có kiểm thử</h3>
+              <p>Chia nhỏ yêu cầu rõ ràng, dùng AI để tăng tốc triển khai nhưng luôn xác minh bằng test tự động (Unit, API, E2E) và số đo thực tế.</p>
+            </div>
+            <div class="principle-card">
+              <div class="principle-code">03 // CẦU NỐI</div>
+              <h3>Dễ hiểu với người dùng cuối</h3>
+              <p>Chú trọng giao diện trực quan và diễn giải vấn đề công nghệ bằng ngôn ngữ đời thường cho người dùng ở nhiều độ tuổi.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div>© 2026 Phạm Văn Hiếu · Xây dựng bằng HTML/CSS thuần, lưu trữ trên GitHub Pages.</div>
+      <div>
+        Phím tắt lọc: <span class="kbd">1</span> Tất cả · <span class="kbd">2</span> Web · <span class="kbd">3</span> AI · <span class="kbd">4</span> QA/BA
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.project-card'));
+      const countEl = document.getElementById('visibleCount');
+
+      function applyFilter(filter) {
+        let visible = 0;
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || '').split(/\s+/);
+          const show = filter === 'all' || tags.includes(filter);
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === filter);
+        });
+        countEl.textContent = String(visible).padStart(2, '0') + ' dự án';
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      });
+
+      const keyMap = { '1': 'all', '2': 'web', '3': 'ai', '4': 'qa' };
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (keyMap[e.key]) applyFilter(keyMap[e.key]);
+      });
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyStatus = document.getElementById('copyStatus');
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyStatus.textContent = 'Đã chép ✓';
+            setTimeout(() => { copyStatus.textContent = 'Sao chép'; }, 1800);
+          } catch (_) {
+            window.location.href = 'mailto:' + email;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

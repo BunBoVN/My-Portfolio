@@ -1,0 +1,123 @@
+% !TEX program = xelatex
+% Mẫu LaTeX Resume 1 trang chuẩn ATS (theo phong cách Jake's Resume) — Phiên bản Technical BA / QA & Triển khai
+% Hướng dẫn sử dụng trên Overleaf:
+% 1. Tạo dự án mới trên Overleaf -> dán toàn bộ file này vào main.tex
+% 2. Vào Menu (góc trái trên) -> Compiler -> chọn "XeLaTeX" -> bấm Recompile & Download PDF.
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[a4paper, top=0.42in, bottom=0.42in, left=0.5in, right=0.5in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \small #2 \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\begin{document}
+
+\begin{flushright}
+  \footnotesize\color{gray} Cập nhật lần cuối: 18/12/2026
+\end{flushright}
+\vspace{-12pt}
+
+\begin{center}
+  {\Huge \bfseries Phạm Văn Hiếu} \\[3pt]
+  {\small\itshape Thực tập sinh Technical Business Analyst (BA) / QA \& Triển khai Phần mềm} \\[4pt]
+  \small
+  \faPhone*\ \href{tel:0346943316}{\underline{0346 943 316}} \quad
+  \faEnvelope\ \href{mailto:hieucpham54@gmail.com}{\underline{hieucpham54@gmail.com}} \quad
+  \faGithub\ \href{https://github.com/BunBoVN}{\underline{github.com/BunBoVN}} \quad
+  \faLinkedin\ \href{https://www.linkedin.com/in/v\%C4\%83n-hi\%E1\%BA\%BFu-ph\%E1\%BA\%A1m-37b396452/}{\underline{linkedin.com/in/văn-hiếu-phạm}}
+\end{center}
+\vspace{-8pt}
+
+\section{Học vấn}
+\begin{itemize}[leftmargin=0in, label={}]
+  \resumeSubheading
+    {Trường Đại học Công nghệ Đồng Nai (DNTU)}{2023 -- 2027}
+    {Cử nhân Công nghệ thông tin — Khoa Công nghệ thông tin (Sinh viên năm 4, sẵn sàng thực tập)}{Đồng Nai, Việt Nam}
+\end{itemize}
+
+\section{Môn học tiêu biểu}
+\small{\textbf{Môn học:} Phân tích \& Thiết kế Hệ thống, Cơ sở Dữ liệu Nâng cao (SQL Server), Kiểm thử Phần mềm, Phát triển Ứng dụng Web, Lập trình Hướng đối tượng (OOP), Hệ thống Nhúng \& IoT.}
+
+\section{Kỹ năng chuyên môn}
+\small{
+  \textbf{Phân tích nghiệp vụ \& Sản phẩm:} Phân rã yêu cầu \& viết đặc tả tính năng (Spec-driven), thiết kế luồng người dùng (User Flow / UI Prototype), đề xuất giải pháp tối giản — tối ưu chi phí \& thời gian, biên soạn tài liệu hướng dẫn sử dụng.\\[2pt]
+  \textbf{Kiểm thử \& Đảm bảo chất lượng:} Thiết kế Test Cases, kiểm thử API tự động (Postman), kiểm thử E2E (Playwright), Unit Testing (Vitest, pytest), kiểm thử hồi quy giao diện đa ngôn ngữ, đối chiếu chỉ số hiệu năng \& truy vết lỗi.\\[2pt]
+  \textbf{Nền tảng Kỹ thuật:} Đọc hiểu \& dựng prototype với React, TypeScript, ASP.NET Core 8, Python (FastAPI, PyQt6), thiết kế \& truy vấn SQL Server / SQLite, RESTful API, Google OAuth 2.0, Git/GitHub (Pull Request), cơ bản IoT (ESP32, Blynk).\\[2pt]
+  \textbf{Giao tiếp \& Vận hành:} Diễn giải khái niệm kỹ thuật dễ hiểu cho người dùng không chuyên ở nhiều độ tuổi; tư duy quản trị rủi ro và kiểm soát chặt ngân sách tài nguyên/AI.
+}
+
+\section{Dự án phân tích, kiểm thử \& triển khai}
+\begin{itemize}[leftmargin=0in, label={}]
+
+  \resumeProjectHeading
+    {\textbf{AutoTranslator v2.0 — Quản trị Sản phẩm, Kiểm thử \& Tối ưu UX} $|$ \emph{Spec-driven, Automated QA, i18n, Python/PyQt6} \href{https://github.com/BunBoVN/AutoTranslator}{\underline{[Showcase]}}}{11/2026 -- 12/2026}
+    \begin{itemize}[leftmargin=0.18in]
+      \resumeItem{Định hướng tính năng, kiến trúc tài liệu song ngữ (README/CHANGELOG) và kiểm soát chất lượng cho ứng dụng Desktop \textbf{39 module} hỗ trợ \textbf{4 ngôn ngữ giao diện (VI/EN/ZH/JA — 200 khóa i18n)}.}
+      \resumeItem{Thiết kế kịch bản kiểm thử trên video thực tế, khoanh vùng và nghiệm thu dứt điểm \textbf{7/7 lỗi góc khuất} (cắt hỏng từ đa ngôn ngữ, mất dấu tiếng Việt, nhận nhầm biển hiệu, lỗi hiển thị ký tự UI), đạt \textbf{32/32 test UI \& hồi quy}.}
+      \resumeItem{Áp dụng kỷ luật kiểm soát tài nguyên (đặt ngưỡng dừng cứng cho ngân sách xử lý/API), đo đạc định lượng trước -- sau giúp rút độ trễ lồng tiếng xuống \textbf{0.77s} và đưa tỷ lệ phát nhầm biển hiệu về \textbf{0\%}.}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{VietGuide — Cẩm nang Du lịch Việt Nam Đa nền tảng} $|$ \emph{User Flow, Admin Dashboard, Postman (33 Test Cases), React/.NET 8} \href{https://vietnam-travel-rose.vercel.app/}{\underline{[Demo]}} \href{https://github.com/hello23241/VietnamTravel}{\underline{[GitHub]}}}{10/2026 -- 11/2026}
+    \begin{itemize}[leftmargin=0.18in]
+      \resumeItem{Phối hợp nhóm qua quy trình GitHub Pull Request (\textbf{28 commits, 3 PR đã merge}), trực tiếp xây dựng luồng trải nghiệm Web Client, Mobile App và \textbf{Admin Portal 5 tab thống kê} phục vụ quản trị nội dung.}
+      \resumeItem{Thiết kế và kiểm chứng các quy tắc nghiệp vụ chính (phân quyền Admin theo miền email, lọc đa tiêu chí, đồng bộ wishlist khách/tài khoản, kiểm duyệt spam đánh giá) cùng bộ \textbf{33 kịch bản kiểm thử API trên Postman}.}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{Take Ownership — Web TMĐT Thiết bị Công nghệ Cũ} $|$ \emph{Đặc tả MVP 90 phút, Playwright E2E, Vitest, pytest} \href{https://github.com/BunBoVN/AWS-Hackathon}{\underline{[GitHub]}}}{12/2026}
+    \begin{itemize}[leftmargin=0.18in]
+      \resumeItem{Phân tích nhanh bài toán thương mại điện tử trong \textbf{90 phút} tại \emph{AWS Watch \& Build Party HCMC}, chốt gọn luồng đặt hàng, tiêu chí phân hạng máy (Grade A/B/C, \% pin), quy tắc miễn phí vận chuyển/tồn kho và quản trị đơn.}
+      \resumeItem{Đảm bảo đúng quy tắc nghiệp vụ bằng \textbf{kiểm thử tự động 3 tầng}: đơn vị hiển thị tiền tệ (Vitest), logic tồn kho \& vận chuyển (pytest) và luồng mua hàng đầu-cuối (Playwright).}
+    \end{itemize}
+
+  \resumeProjectHeading
+    {\textbf{CRPMovie — Hệ thống Xem phim Trực tuyến \& Quản trị Nội dung} $|$ \emph{Thiết kế CSDL SQL Server, RBAC, ASP.NET Core 8} \href{https://github.com/BunBoVN/CRPMovie}{\underline{[GitHub]}}}{11/2026 -- 12/2026}
+    \begin{itemize}[leftmargin=0.18in]
+      \resumeItem{Thiết kế lược đồ cơ sở dữ liệu (SQL Server / EF Core), phân quyền User/Admin, luồng khôi phục mật khẩu qua email SMTP và theo dõi lịch sử xem phim (\emph{WatchLog}) cho người dùng.}
+      \resumeItem{Hoàn thiện luồng tương tác người dùng (đánh giá 1--5 sao, bình luận đa cấp không tải lại trang bằng AJAX) và trang quản trị phim/tài khoản phục vụ vận hành nội dung.}
+    \end{itemize}
+
+\end{itemize}
+
+\section{Hoạt động \& Năng lực triển khai thực tế}
+\begin{itemize}[leftmargin=0in, label={}]
+  \resumeProjectHeading
+    {\textbf{AWS Watch \& Build Party HCMC} $|$ \emph{Thí sinh Build Challenge}}{12/2026}
+    \small{Hoàn thiện đặc tả sản phẩm, bản chạy thử (MVP) và kiểm thử tự động trong 90 phút; rèn luyện khả năng chọn phương án triển khai đơn giản, tối ưu chi phí dưới áp lực thời gian.}\\[3pt]
+  \resumeProjectHeading
+    {\textbf{Triển khai Thực hành IoT \& Hỗ trợ Người dùng Cuối} $|$ \emph{Học thuật \& Thực tế}}{2024 -- Hiện tại}
+    \small{Thực hành triển khai hệ thống giám sát nhiệt độ/độ ẩm (Vietduino ESP32, cảm biến DHT11, Blynk Cloud), khoanh vùng sự cố phần cứng và lập sơ đồ/hướng dẫn vận hành trực quan; có kinh nghiệm giải thích và hướng dẫn sử dụng công nghệ dễ hiểu cho người dùng ở nhiều độ tuổi.}
+\end{itemize}
+
+\end{document}
